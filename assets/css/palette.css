@@ -1,0 +1,24 @@
+/* 생성 파일 — 직접 고치지 말고 생성기를 다시 돌려요.
+   생성기: build_site_palette.py(저장소 밖 디자인 기록에 있어요)
+   시리즈 표지: 8색 × 밝음 7단계 · 어두움 8단계, 글자 대비 4.5 이상. 대표 색: 주황.
+   시리즈 색은 _data/series.yml의 color(red · orange · yellow · green · teal · blue · violet · pink)로 고르고, 안 고르면 .s-brand(대표 색)예요. */
+html[data-theme="light"]{--brand-ink:#b84b00;--sel-bg:#ffc1a5;--sel-text:#18181b}
+html[data-theme="light"] .s-red{--s:#ca2b37;--on-s:#ffffff;--tint:#ffedec;--tint-text:#18181b;--tint-sub:#6b6b74;--tint-ink:#ca2b37;--tint-chip:#efdedd}
+html[data-theme="light"] .s-orange{--s:#b84b00;--on-s:#ffffff;--tint:#ffeee6;--tint-text:#18181b;--tint-sub:#6b6b74;--tint-ink:#b84b00;--tint-chip:#efdfd8}
+html[data-theme="light"] .s-yellow{--s:#9b6400;--on-s:#ffffff;--tint:#fff0d3;--tint-text:#18181b;--tint-sub:#6b6b74;--tint-ink:#7c4b00;--tint-chip:#efe1c6}
+html[data-theme="light"] .s-green{--s:#008753;--on-s:#ffffff;--tint:#eaf5ee;--tint-text:#18181b;--tint-sub:#6b6b74;--tint-ink:#056940;--tint-chip:#dbe6df}
+html[data-theme="light"] .s-teal{--s:#008476;--on-s:#ffffff;--tint:#e9f5f2;--tint-text:#18181b;--tint-sub:#6b6b74;--tint-ink:#00675b;--tint-chip:#dae6e3}
+html[data-theme="light"] .s-blue{--s:#4065de;--on-s:#ffffff;--tint:#edf2fe;--tint-text:#18181b;--tint-sub:#6b6b74;--tint-ink:#4065de;--tint-chip:#dee3ee}
+html[data-theme="light"] .s-violet{--s:#8c4cc4;--on-s:#ffffff;--tint:#f4effb;--tint-text:#18181b;--tint-sub:#6b6b74;--tint-ink:#8c4cc4;--tint-chip:#e5e0eb}
+html[data-theme="light"] .s-pink{--s:#bf268a;--on-s:#ffffff;--tint:#feecf5;--tint-text:#18181b;--tint-sub:#6b6b74;--tint-ink:#bf268a;--tint-chip:#eedde6}
+html[data-theme="light"] .s-brand{--s:#b84b00;--on-s:#ffffff;--tint:#ffeee6;--tint-text:#18181b;--tint-sub:#6b6b74;--tint-ink:#b84b00;--tint-chip:#efdfd8}
+html[data-theme="dark"]{--brand-ink:#f97630;--sel-bg:#6f2a00;--sel-text:#f6f2ec}
+html[data-theme="dark"] .s-red{--s:#9c252c;--on-s:#f6f2ec;--tint:#9c252c;--tint-text:#f6f2ec;--tint-sub:#e0c1be;--tint-ink:#f6f2ec;--tint-chip:#ac484e}
+html[data-theme="dark"] .s-orange{--s:#913900;--on-s:#f6f2ec;--tint:#913900;--tint-text:#f6f2ec;--tint-sub:#dec6b3;--tint-ink:#f6f2ec;--tint-chip:#a35929}
+html[data-theme="dark"] .s-yellow{--s:#7c4b00;--on-s:#f6f2ec;--tint:#7c4b00;--tint-text:#f6f2ec;--tint-sub:#d9cab3;--tint-ink:#f6f2ec;--tint-chip:#683f00}
+html[data-theme="dark"] .s-green{--s:#056940;--on-s:#f6f2ec;--tint:#056940;--tint-text:#f6f2ec;--tint-sub:#c6d7ca;--tint-ink:#f6f2ec;--tint-chip:#045836}
+html[data-theme="dark"] .s-teal{--s:#00675b;--on-s:#f6f2ec;--tint:#00675b;--tint-text:#f6f2ec;--tint-sub:#cad9d2;--tint-ink:#f6f2ec;--tint-chip:#00574c}
+html[data-theme="dark"] .s-blue{--s:#324fac;--on-s:#f6f2ec;--tint:#324fac;--tint-text:#f6f2ec;--tint-sub:#c7cbdd;--tint-ink:#f6f2ec;--tint-chip:#536bb9}
+html[data-theme="dark"] .s-violet{--s:#6c3c97;--on-s:#f6f2ec;--tint:#6c3c97;--tint-text:#f6f2ec;--tint-sub:#d2c3d6;--tint-ink:#f6f2ec;--tint-chip:#845ba8}
+html[data-theme="dark"] .s-pink{--s:#93216b;--on-s:#f6f2ec;--tint:#93216b;--tint-text:#f6f2ec;--tint-sub:#dcbcca;--tint-ink:#f6f2ec;--tint-chip:#a44583}
+html[data-theme="dark"] .s-brand{--s:#913900;--on-s:#f6f2ec;--tint:#913900;--tint-text:#f6f2ec;--tint-sub:#dec6b3;--tint-ink:#f6f2ec;--tint-chip:#a35929}

@@ -1,0 +1,20 @@
+{%- comment -%}
+시리즈 목차(0편 등에서 씀). 쓰는 법: {% raw %}{% include series-toc.html series="c-from-scratch" %}{% endraw %}
+공개된 글만 번호(series_order) 순서로 보여 줘요. '시작하는 장면'은 글 머리의 scene이에요. 앞으로 쓸 글은 보이지 않아요.
+표는 content.html이 가로로 밀리는 상자(.tbl)로 감싸요.
+{%- endcomment -%}
+{%- assign sposts = site.posts | where: "series", include.series | sort: "series_order" -%}
+{%- assign here = page.url -%}{%- if page.sample_of -%}{%- assign orig = site.posts | where: "slug", page.sample_of | first -%}{%- if orig -%}{%- assign here = orig.url -%}{%- endif -%}{%- endif -%}
+<table class="series-toc">
+<thead><tr><th scope="col">편</th><th scope="col">제목</th><th scope="col">시작하는 장면</th></tr></thead>
+<tbody>
+{%- for p in sposts -%}
+{%- assign t = p.title | split: "— " | last %}
+<tr{% if p.url == here %} class="here"{% endif %}>
+<td>{{ p.series_order }}</td>
+<td>{% if p.url == here %}<b>{{ t | escape }}</b> <span class="toc-tag">지금 글</span>{% else %}<a href="{{ p.url | relative_url }}">{{ t | escape }}</a>{% endif %}</td>
+<td>{{ p.scene | escape }}</td>
+</tr>
+{%- endfor %}
+</tbody>
+</table>

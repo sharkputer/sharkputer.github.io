@@ -1,0 +1,19 @@
+{%- comment -%} 글 끝: 같은 시리즈의 진행 표시(지금 글 강조, 다른 편은 링크) {%- endcomment -%}
+{%- if page.series -%}
+  {%- assign sinfo = site.data.series | where: "id", page.series | first -%}
+  {%- assign sposts = site.posts | where: "series", page.series | sort: "series_order" -%}
+  {%- assign here = page.url -%}{%- if page.sample_of -%}{%- assign orig = site.posts | where: "slug", page.sample_of | first -%}{%- if orig -%}{%- assign here = orig.url -%}{%- endif -%}{%- endif -%}
+<nav class="stepper" aria-label="시리즈 진행">
+  <h4>{{ sinfo.title | default: page.series }} · 진행</h4>
+  <ol class="row">
+  {%- for p in sposts -%}
+    {%- assign label = p.title | split: "— " | last -%}
+    {%- if p.url == here %}
+    <li class="st on" aria-current="page"><i>{{ p.series_order }}</i>{{ p.series_order }}편 — {{ label }}</li>
+    {%- else %}
+    <li class="st"><a href="{{ p.url | relative_url }}"><i>{{ p.series_order }}</i>{{ p.series_order }}편 — {{ label }}</a></li>
+    {%- endif -%}
+  {%- endfor %}
+  </ol>
+</nav>
+{%- endif -%}

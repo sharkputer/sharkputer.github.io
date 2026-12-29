@@ -1,0 +1,19 @@
+{%- comment -%}
+글 첫머리 '버전 이력'(사용자 결정 2026-12-18: 모든 글에 넣고 평소에는 접어 둠).
+글 머리 history: 에 새 판이 위로 오게 적어요.
+  - version: "1"          판 번호. 내용이 바뀌면 1.1, 크게 다시 쓰면 2
+    date: 2026-12-10      그 판을 올린 날(첫 판은 글 날짜와 같게)
+    note: 처음 공개        무엇이 바뀌었는지
+    env: Windows 11 · …   그 판에서 직접 돌려 확인한 프로그램과 버전(없으면 빼요)
+{%- endcomment -%}
+{%- if page.history and page.history.size > 0 -%}
+{%- assign latest = page.history | first -%}
+<details class="history">
+  <summary>버전 이력 <span class="history-now">v{{ latest.version }} · {{ latest.date | date: "%Y.%m.%d" }}</span></summary>
+  <ol class="history-list">
+  {%- for h in page.history %}
+    <li><b>v{{ h.version }}</b> <time datetime="{{ h.date | date: '%Y-%m-%d' }}">{{ h.date | date: "%Y.%m.%d" }}</time> — {{ h.note }}{% if h.env %}<span class="history-env">확인한 환경: {{ h.env }}</span>{% endif %}</li>
+  {%- endfor %}
+  </ol>
+</details>
+{%- endif -%}

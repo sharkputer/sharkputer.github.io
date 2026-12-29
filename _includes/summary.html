@@ -1,0 +1,2 @@
+{%- comment -%} 글 한 줄 설명: description이 있으면 그것, 없으면 본문 앞부분 {%- endcomment -%}
+{%- if include.post.description -%}{{ include.post.description }}{%- else -%}{{ include.post.excerpt | strip_html | normalize_whitespace | truncate: 110 }}{%- endif -%}

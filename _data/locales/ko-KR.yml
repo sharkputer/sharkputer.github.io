@@ -1,0 +1,17 @@
+# 화면 문구 중 라이선스 표시. 다른 문구는 레이아웃(_layouts·_includes)에 바로 적어 두었어요.
+# 2026-12-10: Chirpy 테마 문구 파일에서 쓰는 부분(copyright)만 남겼어요.
+
+copyright:
+  # 글 맨 아래 한 줄. :LICENSE_NAME 자리에 라이선스 이름(링크)이 들어가요.
+  # 글은 비영리(CC BY-NC 4.0), 글 속 코드는 MIT.
+  license:
+    template: 이 글은 :LICENSE_NAME 라이선스를 따라요. 글에 실린 코드는 MIT 라이선스예요.
+    name: CC BY-NC 4.0
+    link: https://creativecommons.org/licenses/by-nc/4.0/deed.ko
+
+  # 바닥글 짧은 표시와 마우스를 올렸을 때 나오는 전체 문장
+  brief: 글 CC BY-NC 4.0 · 코드 MIT
+  verbose: >-
+    따로 적지 않은 한 이 블로그의 글은
+    크리에이티브 커먼즈 저작자표시-비영리 4.0 국제(CC BY-NC 4.0) 라이선스를 따르고,
+    글에 실린 코드는 MIT 라이선스예요.

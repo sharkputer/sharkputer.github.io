@@ -1,0 +1,34 @@
+# 글 끝 「이 글을 만든 방법」에 나오는 AI 설정 묶음이에요.
+# 글 머리 made.ai 목록의 model: 값이 아래 키를 가리켜요.
+# id와 effort는 짐작해서 적지 않고, Claude Code 세션 기록(모델 ID·effort 필드)에서 확인한 값만 적어요. Gemini는 `agy models`에 나오는 이름과 ID예요.
+# 그림 도구(gemini-nano-banana-3)는 Antigravity가 돌려준 모델 ID를 적었고, effort가 없어요.
+# 새 모델이나 다른 effort로 쓰면 키를 새로 만들어요. 기존 키를 고치면 지난 글 표시까지 바뀌어요.
+
+opus-5.6-xhigh:
+  name: Claude Opus 5.6
+  vendor: Anthropic
+  id: claude-opus-5-6
+  effort: xhigh
+
+opus-5.5-xhigh:
+  name: Claude Opus 5.5
+  vendor: Anthropic
+  id: claude-opus-5-5
+  effort: xhigh
+
+haiku-5.5-medium:
+  name: Claude Haiku 5.5
+  vendor: Anthropic
+  id: claude-haiku-5-5
+  effort: medium
+
+gemini-neon-high:
+  name: Gemini Neon
+  vendor: Google
+  id: gemini-4-neon-high
+  effort: high
+
+gemini-image:
+  name: Gemini 그림 도구
+  vendor: Google
+  id: gemini-nano-banana-3

@@ -1,0 +1,10 @@
+{%- include series-of.html post=include.post -%}
+<a class="card s-{{ scolor }}" href="{{ include.post.url | relative_url }}">
+  <div class="stripe"></div>
+  <div class="in">
+    {%- if include.post.categories.size > 0 %}<span class="cat">{{ include.post.categories.first }}</span>{% endif %}
+    <h3>{{ include.post.title }}</h3>
+    <p>{% include summary.html post=include.post %}</p>
+    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%Y.%m.%d" }}</time>
+  </div>
+</a>

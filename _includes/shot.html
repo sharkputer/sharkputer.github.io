@@ -1,0 +1,13 @@
+{%- comment -%}
+실제 화면 한 장.
+쓰는 법: {% include shot.html src="/assets/img/c-from-scratch/01/hello-world.webp" w=1280 h=800 alt="화면에 보이는 것" cap="한 줄 설명" %}
+- alt: 화면을 못 보는 사람이 읽어도 무엇이 찍혔는지 알 수 있게. 화면 속 글자는 그대로.
+- w, h: 그림의 실제 픽셀. 넣어 두면 그림이 뜨기 전에 자리를 잡아서 글이 밀리지 않아요.
+- loading="lazy"는 content.html이 붙여요.
+{%- endcomment -%}
+<figure class="shot">
+<img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" width="{{ include.w }}" height="{{ include.h }}" decoding="async">
+{%- if include.cap %}
+<figcaption>{{ include.cap }}</figcaption>
+{%- endif %}
+</figure>

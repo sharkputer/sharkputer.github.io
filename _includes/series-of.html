@@ -1,0 +1,4 @@
+{%- comment -%} 글(include.post)의 시리즈 정보와 색 이름을 sinfo·scolor에 담아요. 시리즈가 없거나 색을 안 정했으면 대표 색(brand). {%- endcomment -%}
+{%- assign sinfo = nil -%}
+{%- if include.post.series -%}{%- assign sinfo = site.data.series | where: "id", include.post.series | first -%}{%- endif -%}
+{%- assign scolor = sinfo.color | default: 'brand' -%}

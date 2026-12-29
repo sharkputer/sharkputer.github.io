@@ -1,0 +1,14 @@
+{%- comment -%} 시리즈 페이지: 시리즈마다 표지 머리 + 편 목록 {%- endcomment -%}
+{%- for s in site.data.series -%}
+{%- assign sposts = site.posts | where: "series", s.id | sort: "series_order" -%}
+<section class="sblock s-{{ s.color | default: 'brand' }}{% if s.soon %} soon{% endif %}" id="{{ s.id }}">
+  <div class="sblock-hd"><small>SERIES · {{ s.category }}</small><h2>{{ s.title }}</h2><p>{{ s.summary }}</p><span>{% if s.soon %}준비 중{% else %}{{ sposts.size }}편 공개{% endif %}</span></div>
+  {%- if sposts.size > 0 %}
+  <ol class="slist">
+  {%- for p in sposts %}
+    <li><a href="{{ p.url | relative_url }}"><i>{{ p.series_order }}</i><span class="t">{{ p.title }}</span><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%Y.%m.%d" }}</time></a></li>
+  {%- endfor %}
+  </ol>
+  {%- endif %}
+</section>
+{%- endfor -%}

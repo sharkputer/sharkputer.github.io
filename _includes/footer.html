@@ -1,0 +1,6 @@
+{%- assign cr = site.data.locales['ko-KR'].copyright -%}
+<footer class="site-foot">
+  <span>© {{ 'now' | date: '%Y' }} <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a></span>
+  <span><a href="{{ cr.license.link }}" title="{{ cr.verbose }}">{{ cr.brief }}</a></span>
+  <span><a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>
+</footer>

@@ -1,0 +1,6 @@
+---
+layout: list
+---
+{%- comment -%} 태그: 가나다순, 숫자는 글 수 {%- endcomment -%}
+{%- assign tags = site.tags | sort -%}
+<p class="chips">{% for t in tags %}{% assign ts = t[0] | slugify %}<a href="{{ '/tags/' | append: ts | append: '/' | relative_url }}">#{{ t[0] }} <small>{{ t[1].size }}</small></a>{% endfor %}</p>

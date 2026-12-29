@@ -1,0 +1,4 @@
+{%- comment -%} 광고 자리. 애드센스 승인 전에는 회색 상자만 보여요(실제 광고 코드 없음). where: post(글 아래) · side(오른쪽 목차 아래) · wide(첫 화면) {%- endcomment -%}
+{%- if site.ads.placeholder -%}
+<div class="ad-slot ad-{{ include.where | default: 'post' }}" aria-hidden="true">광고 자리 · 애드센스 승인 뒤 표시</div>
+{%- endif -%}

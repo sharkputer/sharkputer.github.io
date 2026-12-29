@@ -1,0 +1,17 @@
+{%- comment -%}
+글 첫머리 '글 구조 안내'(사용자 결정 2026-12-18: 모든 글에 넣고, 접을 수 있고, 평소에는 펼쳐 둠).
+- 글 머리 guide: 에 이 글이 어떤 순서로 되어 있는지 두세 문장. 목차·복사 버튼 안내는 여기서 붙여요.
+- 접거나 펼친 상태는 쿠키 cr_guide(closed·open, 1년, 이 사이트에만)에 남아서 다른 글에서도 그대로예요.
+  접어 둔 사람에게는 그림이 그려지기 전에 바로 아래 한 줄 스크립트가 접어요(깜빡임 없음). 저장은 site.js.
+- 접혀 있을 때는 밝고 선명한 띠에 "펼쳐 주세요" 문구가 보여요(.guide-closed).
+{%- endcomment -%}
+{%- if page.guide -%}
+<details class="guide" id="post-guide" open>
+  <summary><span class="guide-open">이 글은 이렇게 읽어요</span><span class="guide-closed">이 글이 어떤 순서로 되어 있는지 보려면 여기를 눌러 펼쳐 주세요</span><span class="guide-fold" aria-hidden="true">접기</span></summary>
+  <div class="guide-body">
+    {{ page.guide | markdownify }}
+    {% if page.format == 'story' %}<p class="guide-fixed">어디를 눌러야 할지 모르겠으면 <b>그림 보기</b>를 누르세요. 그 자리의 화면이 바로 아래에 펼쳐져요. 코드 상자 위의 <b>복사</b>를 누르면 코드가 복사돼요.</p>{% else %}<p class="guide-fixed">{% if page.format == 'steps' %}단계마다 있는 <b>그림 보기</b>를 누르면 그 단계의 화면이 바로 아래에 펼쳐지고, 어디를 눌러야 하는지 빨간 상자로 보여요. 그림을 누르면 크게 열려요. 이유가 궁금하면 <b>자세히</b> 상자를 여세요. '한눈에 보기' 아래 버튼으로 그림이나 설명을 한 번에 다 펼칠 수도 있어요. {% elsif page.format == 'brief' %}<b>자세히</b> 상자에 이유와 화면을 접어 뒀어요. 처음 따라 하는 분은 '한눈에 보기' 아래 <b>자세한 설명 모두 펼치기</b>를 누르면 한 번에 펼쳐지고, 다른 글에서도 펼친 채로 열려요. {% endif %}목차는 넓은 화면에서는 오른쪽에, 좁은 화면에서는 오른쪽 아래 <b>목차</b> 버튼에 있어요. 코드와 명령 상자 위의 <b>복사</b> 버튼을 누르면 바로 복사돼요. 명령 상자에서는 <code>PS&gt;</code> 같은 앞머리와 결과 줄을 빼고 친 명령만 복사해요.</p>{% endif %}
+  </div>
+</details>
+<script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)cr_guide=(closed|open)/);if(m&&m[1]==='closed')document.getElementById('post-guide').removeAttribute('open');}catch(e){}})();</script>
+{%- endif -%}

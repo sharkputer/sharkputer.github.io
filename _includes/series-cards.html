@@ -1,0 +1,15 @@
+{%- comment -%} 첫 화면 '강의 시리즈' 표지 카드. 색은 _data/series.yml의 color {%- endcomment -%}
+{%- if site.data.series and site.data.series.size > 0 -%}
+<div class="sec-h"><h2>강의 시리즈</h2><span>시리즈 하나가 나중에 인강 한 과정이 돼요</span></div>
+<div class="courses">
+{%- for s in site.data.series -%}
+  {%- assign sposts = site.posts | where: "series", s.id -%}
+  {%- capture no -%}{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}{%- endcapture -%}
+  {%- if s.soon %}
+  <div class="course soon"><span class="no" aria-hidden="true">{{ no }}</span><small>{{ s.category }}</small><h3>{{ s.title }}</h3><p>{{ s.summary }}</p><span class="go">준비 중</span></div>
+  {%- else %}
+  <a class="course s-{{ s.color | default: 'brand' }}" href="{{ '/series/' | relative_url }}#{{ s.id }}"><span class="no" aria-hidden="true">{{ no }}</span><small>SERIES · {{ s.category }}</small><h3>{{ s.title }}</h3><p>{{ s.summary }}</p><span class="go">{{ sposts.size }}편 공개 →</span></a>
+  {%- endif -%}
+{%- endfor %}
+</div>
+{%- endif -%}

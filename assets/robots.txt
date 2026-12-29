@@ -1,0 +1,30 @@
+---
+permalink: /robots.txt
+# 테마 기본 robots.txt를 덮어씀(같은 경로라 이 파일이 우선).
+# 결정(2026-12-10, B안): 검색·AI 답변(인용)용 봇은 허용하고 AI 학습용 수집만 거부.
+# 근거·출처: personal-sns/blog/doc/06_AI노출_검색최적화.md, 15_AI봇_라이선스_이름.md
+# 본문 주석은 영어로 둔다(일부 파서의 비ASCII 처리 문제를 피하려고).
+---
+
+# Search engines and AI answer/citation crawlers are welcome.
+User-agent: *
+Disallow: /norobots/
+
+# Opt out of AI model training.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+Disallow: /
+
+# Shared AI-training preference signal (draft-kelley-aipref-training-preference-signal).
+User-agent: __usage_ai-training
+Disallow: /
+
+# Google-Extended is kept open on purpose: it also controls grounding in Gemini Apps.
+# Listing it explicitly stops Google from reading the signal above as a Google-Extended opt-out.
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}

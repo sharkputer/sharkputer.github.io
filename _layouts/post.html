@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{%- comment -%}
+  글 화면: 색 있는 글 머리(C) + 예상 독자 상자 + 본문 + 시리즈 진행 + 라이선스 + 광고 자리.
+  1200px 이상은 오른쪽 목차, 그 아래는 떠 있는 '목차' 버튼과 아래에서 올라오는 목차(결정 B, blog/doc/14).
+  목차 항목은 assets/js/site.js가 본문 제목(h2·h3)에서 만들어요.
+{%- endcomment -%}
+{%- include series-of.html post=page -%}
+{%- assign cr = site.data.locales['ko-KR'].copyright.license -%}
+<div class="post2 s-{{ scolor }}" data-series="{{ page.series }}">
+  <article>
+    {% include sample-bar.html %}
+    <header class="ph tint">
+      <div class="ph-top">
+        {%- if page.categories.size > 0 %}<span class="cat">{{ page.categories.first }}</span>{% endif %}
+        {%- if sinfo %}<span class="ph-series">{{ sinfo.title }} · {{ page.series_order }}편</span>{% endif %}
+      </div>
+      {%- comment -%} 시리즈 글은 위 줄에 시리즈·편이 있으니 큰 제목에서는 "— " 뒤만 보여 줘요(검색 제목은 전체) {%- endcomment -%}
+      {%- if page.series and page.title contains "— " %}{% assign h1 = page.title | split: "— " | last %}{% else %}{% assign h1 = page.title %}{% endif %}
+      <h1>{{ h1 }}</h1>
+      {%- if page.description %}<p class="ph-sub">{{ page.description }}</p>{% endif %}
+      <div class="ph-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time> · {% include read-time.html content=content %} · {{ page.author | default: site.author }}</div>
+    </header>
+    {%- comment -%} 4안(format: story)은 이야기가 먼저 보이게 예상 독자·키워드·버전 이력을 글 아래로 내려요 {%- endcomment -%}
+    {%- unless page.format == 'story' %}
+    {% include post-intro.html %}
+    {%- endunless %}
+    {% include post-guide.html %}
+    {%- unless page.format == 'story' %}
+    {% include post-history.html %}
+    {%- endunless %}
+    <div class="prose">
+{% include content.html content=content %}
+    </div>
+    {%- if page.format == 'brief' or page.format == 'steps' or page.format == 'story' %}
+    <script>(function(){try{[['cr_more','more'],['cr_pic','pic']].forEach(function(k){if(new RegExp('(?:^|;\\s*)'+k[0]+'=open').test(document.cookie))document.querySelectorAll('.prose details.'+k[1]).forEach(function(d){d.open=true});});}catch(e){}})();</script>
+    {%- endif %}
+    {% include series-stepper.html %}
+    {%- if page.format == 'story' %}
+    {% include post-intro.html %}
+    {% include post-history.html %}
+    {%- endif %}
+    {%- if page.tags.size > 0 %}
+    <p class="tags">{% for t in page.tags %}{% assign ts = t | slugify %}<a href="{{ '/tags/' | append: ts | append: '/' | relative_url }}">#{{ t }}</a>{% endfor %}</p>
+    {%- endif %}
+    {% include made-with.html %}
+    <p class="license">{% capture lic %}<a href="{{ cr.link }}">{{ cr.name }}</a>{% endcapture %}{{ cr.template | replace: ':LICENSE_NAME', lic }}</p>
+    {% include ad-slot.html where="post" %}
+  </article>
+  <aside class="toc2" aria-labelledby="toc2-h">
+    <h5 id="toc2-h">목차</h5>
+    <nav class="toc-links" aria-label="목차"></nav>
+    {% include ad-slot.html where="side" %}
+  </aside>
+</div>
+<button class="toc-fab" type="button" aria-controls="toc-sheet" aria-expanded="false" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h9M2 12h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> 목차</button>
+<div class="toc-sheet" id="toc-sheet" role="dialog" aria-modal="false" aria-labelledby="toc-sheet-h">
+  <div class="hd"><span id="toc-sheet-h">목차</span><button type="button" class="toc-close" aria-label="목차 닫기">닫기 ✕</button></div>
+  <nav class="toc-links" aria-label="목차"></nav>
+</div>

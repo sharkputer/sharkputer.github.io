@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{%- comment -%} 목록 페이지(시리즈·보관함·카테고리·태그): 본문 글꼴·링크 꾸밈 없이 목록만 {%- endcomment -%}
+<main class="page-wrap">
+  <header class="ph"><h1>{{ page.title }}</h1>{% if page.description %}<p class="ph-sub">{{ page.description }}</p>{% endif %}</header>
+  <div class="lists">
+{{ content }}
+  </div>
+</main>

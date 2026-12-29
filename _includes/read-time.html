@@ -1,0 +1,5 @@
+{%- comment -%} 읽는 시간: 한글은 글자 수, 영어는 낱말 수로 세서 1분에 500개 기준(최소 1분) {%- endcomment -%}
+{%- assign words = include.content | strip_html | number_of_words: "auto" -%}
+{%- assign rt = words | divided_by: 500 -%}
+{%- if rt < 1 -%}{%- assign rt = 1 -%}{%- endif -%}
+{{- rt }}분 읽기

@@ -1,0 +1,7 @@
+{%- comment -%} 글 머리 아래 '예상 독자 · 키워드' 상자 {%- endcomment -%}
+{%- if page.audience or page.keywords -%}
+<div class="reader2">
+  {%- if page.audience %}<div><b>예상 독자</b>{{ page.audience }}</div>{% endif -%}
+  {%- if page.keywords %}<div><b>키워드</b>{{ page.keywords | join: " · " }}</div>{% endif -%}
+</div>
+{%- endif -%}

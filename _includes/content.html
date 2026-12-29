@@ -1,0 +1,2 @@
+{%- comment -%} 본문 다듬기: 표는 상자 안에서만 옆으로 밀리게 감싸고, 그림은 화면에 가까워질 때 불러와요 {%- endcomment -%}
+{{ include.content | replace: '<table', '<div class="tbl"><table' | replace: '</table>', '</table></div>' | replace: '<img ', '<img loading="lazy" ' }}

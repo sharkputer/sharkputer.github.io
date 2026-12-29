@@ -1,0 +1,11 @@
+{%- comment -%} 첫 화면 오른쪽 '최신 글' 카드. 띠 색은 그 글의 시리즈 색 {%- endcomment -%}
+{%- include series-of.html post=include.post -%}
+{%- assign fcat = include.post.categories.first -%}
+<a class="feature s-{{ scolor }}" href="{{ include.post.url | relative_url }}">
+  <div class="band"><small>최신 글{% if fcat %} · {{ fcat }}{% endif %}</small><b aria-hidden="true">{{ sinfo.mark | default: fcat | default: site.title | slice: 0, 2 }}</b></div>
+  <div class="txt">
+    <h3>{{ include.post.title }}</h3>
+    <p>{% include summary.html post=include.post %}</p>
+    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%Y.%m.%d" }}</time>
+  </div>
+</a>

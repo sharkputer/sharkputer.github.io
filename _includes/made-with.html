@@ -1,0 +1,49 @@
+{%- comment -%}
+  글 끝 「이 글을 만든 방법」: 어떤 AI를 어떤 설정으로 어디에 썼는지, 사람이 한 일, 참고한 자료.
+  글 머리 예:
+    made:
+      tool: Claude Code 2.1.337          # 쓴 날의 버전(세션 기록 기준)
+      ai:
+        - model: opus-5.5-xhigh          # _data/ai.yml 키
+          did: 초안 작성, 예제 실행과 결과 옮기기
+      human: 강의 방향과 순서를 정했어요.
+    sources:
+      - title: Porting to GCC 14
+        url: https://gcc.gnu.org/gcc-14/porting_to.html
+        note: 어디에 썼는지 한 줄
+  made가 없는 글은 _config.yml의 ai_note 한 줄만 보여 줘요(ai_note: false면 그것도 숨김).
+{%- endcomment -%}
+{%- if page.made or page.sources -%}
+<section class="made" aria-labelledby="made-h">
+  <h2 id="made-h" class="made-h">이 글을 만든 방법</h2>
+  <dl>
+    {%- if page.made.ai %}
+    <dt>AI</dt>
+    <dd>
+      <ul>
+        {%- for a in page.made.ai %}{% assign m = site.data.ai[a.model] %}
+        <li>{% if m %}<strong>{{ m.name }}</strong> <span class="made-id">{{ m.vendor }} · 모델 ID <code>{{ m.id }}</code>{% if m.effort %} · 추론 강도(effort) <code>{{ m.effort }}</code>{% endif %}</span>{% else %}<strong>{{ a.model }}</strong>{% endif %}{% if a.did %}<span class="made-did">{{ a.did }}</span>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+      {%- if page.made.tool %}<p class="made-tool">{{ page.made.tool }}에서 썼어요.</p>{% endif %}
+    </dd>
+    {%- endif %}
+    {%- if page.made.human %}
+    <dt>사람</dt>
+    <dd>{{ page.made.human }}</dd>
+    {%- endif %}
+    {%- if page.sources.size > 0 %}
+    <dt>참고한 자료</dt>
+    <dd>
+      <ul>
+        {%- for s in page.sources %}
+        <li><a href="{{ s.url }}">{{ s.title }}</a>{% if s.note %}<span class="made-did">{{ s.note }}</span>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </dd>
+    {%- endif %}
+  </dl>
+</section>
+{%- elsif site.ai_note and page.ai_note != false -%}
+<p class="license ai-note">{{ site.ai_note }}</p>
+{%- endif -%}

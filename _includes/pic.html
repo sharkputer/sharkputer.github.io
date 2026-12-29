@@ -1,0 +1,9 @@
+{%- comment -%}
+단계 바로 아래에 접어 두는 그림(3안, 사용자 요청 2026-12-22: 컴퓨터가 낯선 사람도 보게, 기본은 접힘).
+쓰는 법(번호 목록 안에서는 빈 줄 하나 띄우고 세 칸 들여쓰기):
+   {% include pic.html src="/assets/img/…/2-1-extensions-icon.webp" w=720 h=420 t="확장 아이콘 위치" alt="화면에 보이는 것" cap="한 줄 설명" %}
+- t: 접힌 줄에 보이는 짧은 이름. 직접 그린 그림이면 drawn=true(설명 앞에 '설명용으로 그린 그림'이 붙어요).
+- 결과가 한 줄이어야 목록이 안 끊겨요. 줄을 나누지 마세요.
+{%- endcomment -%}
+<details class="pic"><summary><span class="pic-t">그림 보기</span> {{ include.t }}</summary><figure class="shot"><a href="{{ include.src | relative_url }}" target="_blank" rel="noopener"><img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" width="{{ include.w }}" height="{{ include.h }}" decoding="async"></a><figcaption>{% if include.drawn %}(설명용으로 따라 그린 그림이에요. 실제 화면과 모양이 조금 달라요.) {% endif %}{{ include.cap }}</figcaption></figure></details>
+{%- comment -%}{%- endcomment -%}

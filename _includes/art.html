@@ -1,0 +1,9 @@
+{%- comment -%}
+원리를 보여 주는 그림(4안, 사용자 요청 2026-12-22: 조작 화면 말고 '왜 그런지'를 그림으로).
+쓰는 법: {% include art.html f="c-from-scratch/03-box" cap="한 줄 설명" %}
+- 그림은 _includes/art/<시리즈>/<편>-<이름>.svg. tools/art/kit.py로 만들어요(낙서 필기 그림체). 어두운 화면에서는 style.css가 뒤집어 흰 펜으로 보여 줘요.
+- cap(그림 설명)은 손글씨로 나와요. 고치면 tools/art/font.py를 다시 돌려 글자를 채워요.
+- 그림을 못 보는 사람을 위한 설명은 svg 안의 title에 들어 있어요.
+{%- endcomment -%}
+{%- capture art_file -%}art/{{ include.f }}.svg{%- endcapture -%}
+{::nomarkdown}<figure class="art">{% include {{ art_file }} %}{% if include.cap %}<figcaption>{{ include.cap }}</figcaption>{% endif %}</figure>{:/nomarkdown}

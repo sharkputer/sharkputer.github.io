@@ -1,0 +1,14 @@
+{%- comment -%}
+글 틀 비교용 띠: 지금 글과 시안(_samples/)들을 오가요. 시안을 지우면 저절로 사라져요.
+지금 글이 몇 안인지는 글 머리 format으로 알아요(없음 1안 · brief 2안 · steps 3안 · story 4안).
+시안 글 머리: sample_of: 원래 글의 slug(예: c-from-scratch-01), sample_no: 몇 안인지(2, 3 …), sample_name: 이름(적으면 '몇 안' 대신 보여요).
+{%- endcomment -%}
+{%- assign sb_base = page.sample_of | default: page.slug -%}
+{%- if sb_base and site.samples -%}
+{%- assign sb_alts = site.samples | where: "sample_of", sb_base | sort: "sample_no" -%}
+{%- if sb_alts.size > 0 -%}
+{%- assign sb_orig = site.posts | where: "slug", sb_base | first -%}
+{%- case sb_orig.format -%}{%- when "brief" -%}{%- assign sb_no = 2 -%}{%- when "steps" -%}{%- assign sb_no = 3 -%}{%- when "story" -%}{%- assign sb_no = 4 -%}{%- else -%}{%- assign sb_no = 1 -%}{%- endcase -%}
+<p class="sample-bar"><b>{% if sb_alts.first.sample_name %}그림체 비교{% else %}글 틀 비교{% endif %}</b>{% if page.sample_of %}<a href="{{ sb_orig.url | relative_url }}">{% if sb_alts.first.sample_name %}지금 글{% else %}{{ sb_no }}안(지금 글){% endif %}</a>{% else %}<strong aria-current="page">{% if sb_alts.first.sample_name %}지금 글{% else %}{{ sb_no }}안(지금 글){% endif %}</strong>{% endif %}{% for a in sb_alts %}{% capture sb_n %}{{ a.sample_no }}안{% endcapture %}{% assign sb_name = a.sample_name | default: sb_n %}{% if a.url == page.url %}<strong aria-current="page">{{ sb_name }}</strong>{% else %}<a href="{{ a.url | relative_url }}">{{ sb_name }}</a>{% endif %}{% endfor %}<span>공개 전 비교용이라 검색에 나오지 않아요.</span></p>
+{%- endif -%}
+{%- endif -%}

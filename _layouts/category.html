@@ -1,0 +1,12 @@
+---
+layout: default
+---
+{%- comment -%} 카테고리 하나의 글 목록(jekyll-archives가 카테고리마다 만듦) {%- endcomment -%}
+<main class="page-wrap">
+  <header class="ph"><div class="ph-top"><span class="cat">카테고리</span></div><h1>{{ page.title }}</h1><p class="ph-sub">{{ page.posts.size }}편</p></header>
+  <ol class="plist">
+  {%- for p in page.posts %}
+    {% include post-row.html post=p %}
+  {%- endfor %}
+  </ol>
+</main>

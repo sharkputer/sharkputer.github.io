@@ -1,0 +1,21 @@
+{%- comment -%}
+  머리: 로고 | 메뉴 | 도구(밝음·어두움, 메뉴 버튼).
+  840px 아래에서는 메뉴를 접고 '메뉴' 버튼으로 펼쳐요(결정 B, blog/doc/14).
+  지금 있는 곳 표시: 시리즈 글은 '시리즈', 카테고리·태그 모음 페이지는 각 메뉴.
+{%- endcomment -%}
+{%- assign cur = page.url -%}
+{%- if page.layout == 'post' and page.series -%}{%- assign cur = '/series/' -%}{%- endif -%}
+{%- if page.type == 'category' -%}{%- assign cur = '/categories/' -%}{%- elsif page.type == 'tag' -%}{%- assign cur = '/tags/' -%}{%- endif -%}
+<header class="top">
+  <a class="logo" href="{{ '/' | relative_url }}">{{ site.title }}<i aria-hidden="true"></i></a>
+  <div class="tools">
+    <button class="mode-toggle" type="button" aria-label="밝음·어두움 바꾸기"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span> 모드</span></button>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="gnb" aria-label="메뉴 열기"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span> 메뉴</span></button>
+  </div>
+  <nav id="gnb" aria-label="주 메뉴">
+    <a href="{{ '/' | relative_url }}"{% if cur == '/' %} class="on" aria-current="page"{% endif %}>홈</a>
+    {%- for tab in site.tabs %}
+    <a href="{{ tab.url | relative_url }}"{% if cur == tab.url %} class="on" aria-current="page"{% endif %}>{{ tab.title }}</a>
+    {%- endfor %}
+  </nav>
+</header>

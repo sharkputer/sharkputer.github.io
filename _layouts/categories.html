@@ -1,0 +1,17 @@
+---
+layout: list
+---
+{%- comment -%} 카테고리: 카테고리마다 글 목록 {%- endcomment -%}
+{%- assign cats = site.categories | sort -%}
+<p class="chips">{% for c in cats %}<a href="#{{ c[0] | slugify }}">{{ c[0] }} <small>{{ c[1].size }}</small></a>{% endfor %}</p>
+{%- for c in cats %}
+<section class="year" id="{{ c[0] | slugify }}">
+  {%- assign cs = c[0] | slugify %}
+  <h2><a href="{{ '/categories/' | append: cs | append: '/' | relative_url }}">{{ c[0] }}</a> <small>{{ c[1].size }}편</small></h2>
+  <ol class="plist">
+  {%- for p in c[1] %}
+    {% include post-row.html post=p %}
+  {%- endfor %}
+  </ol>
+</section>
+{%- endfor %}
