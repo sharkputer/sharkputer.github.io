@@ -253,6 +253,7 @@ p{text-wrap:pretty}
 .art{margin:26px 0;padding:0}
 .art svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;padding:14px;background:#fdfdfb;border:2px solid #3a3e48;border-radius:255px 18px 225px 16px/16px 225px 18px 255px}
 .art figcaption{max-width:640px;margin:10px auto 0;color:var(--text);font-family:"CodeReal Hand","Pretendard Variable",Pretendard,sans-serif;font-size:24px;line-height:1.35;text-align:center;text-wrap:balance}
+.art figcaption .no{display:inline-block;width:1.15em;height:1.15em;margin:0 .1em;border-radius:50%;background:#3f97d3;color:#fff;font-weight:400;font-size:.86em;line-height:1.2em;text-align:center;vertical-align:.08em}
 .art .t{font-family:"CodeReal Hand","Pretendard Variable",Pretendard,sans-serif;fill:#23262e}
 .art .pn{stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:480px){.art svg{padding:6px}}

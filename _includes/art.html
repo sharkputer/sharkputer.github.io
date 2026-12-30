@@ -3,7 +3,9 @@
 쓰는 법: {% include art.html f="c-from-scratch/03-box" cap="한 줄 설명" %}
 - 그림은 _includes/art/<시리즈>/<편>-<이름>.svg. tools/art/kit.py로 만들어요(낙서 필기 그림체). 어두운 화면에서는 style.css가 뒤집어 흰 펜으로 보여 줘요.
 - cap(그림 설명)은 손글씨로 나와요. 고치면 tools/art/font.py를 다시 돌려 글자를 채워요.
+- cap에 ①~⑤를 쓰면 그림 속 동작 순서 번호(파란 동그라미)와 똑같이 나와요. "1번"이라고 쓰면 배열의 1번 칸과 헷갈려요.
 - 그림을 못 보는 사람을 위한 설명은 svg 안의 title에 들어 있어요.
 {%- endcomment -%}
+{%- assign art_cap = include.cap | replace: "①", '<b class="no">1</b>' | replace: "②", '<b class="no">2</b>' | replace: "③", '<b class="no">3</b>' | replace: "④", '<b class="no">4</b>' | replace: "⑤", '<b class="no">5</b>' -%}
 {%- capture art_file -%}art/{{ include.f }}.svg{%- endcapture -%}
-{::nomarkdown}<figure class="art">{% include {{ art_file }} %}{% if include.cap %}<figcaption>{{ include.cap }}</figcaption>{% endif %}</figure>{:/nomarkdown}
+{::nomarkdown}<figure class="art">{% include {{ art_file }} %}{% if include.cap %}<figcaption>{{ art_cap }}</figcaption>{% endif %}</figure>{:/nomarkdown}
