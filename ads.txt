@@ -1,0 +1,4 @@
+---
+permalink: /ads.txt
+---
+google.com, {{ site.ads.client | remove: 'ca-' }}, DIRECT, f08c47fec0942fa0

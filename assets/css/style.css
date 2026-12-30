@@ -88,6 +88,9 @@ p{text-wrap:pretty}
 /* ---------- 광고 자리(애드센스 승인 전 회색 상자) ---------- */
 .ad-slot{display:flex;align-items:center;justify-content:center;min-height:90px;border:1px dashed var(--muted);border-radius:8px;color:var(--muted);font-size:12px;
   background:repeating-linear-gradient(45deg,transparent 0 8px,rgba(127,127,127,.07) 8px 16px)}
+.ad-live{min-height:120px;text-align:center}
+.ad-live>span{display:block;margin-bottom:4px;color:var(--muted);font-size:11px}
+.ad-live>ins{display:block;text-decoration:none}
 .ad-wide{margin-top:26px;min-height:110px}
 .ad-post{margin-top:26px}
 .ad-side{margin-top:28px;min-height:250px}
@@ -140,9 +143,11 @@ p{text-wrap:pretty}
 .history-env{display:block;color:var(--muted);font-size:13px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .stepper{margin:46px 0 26px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow)}
-.stepper h4{margin:0 0 16px;font-size:16px;font-weight:900}
+.stepper .head{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:28px;margin:0 0 16px}
+.stepper h4{margin:0;font-size:16px;font-weight:900}
+.stepper .head a{font-size:14px;font-weight:700;color:var(--brand-ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .stepper .row{display:flex;align-items:flex-start;list-style:none}
-.stepper .st{flex:1;position:relative;padding-top:42px;font-size:13px;color:var(--muted)}
+.stepper .st{flex:1;min-width:0;position:relative;padding:42px 12px 0 0;font-size:13px;color:var(--muted)}
 .stepper .st a{display:block;min-height:28px}
 .stepper .st a:hover{color:var(--text)}
 .stepper .st i{position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;
@@ -279,6 +284,8 @@ html[data-theme="dark"] .art svg,html[data-theme="dark"] .prose .learned::after{
 .sample-bar a{color:var(--brand-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .ai-note{margin-bottom:6px}
 .prose blockquote p+p{margin-top:8px}
+/* JetBrains Mono는 != 를 ≠ 로, <= 를 ⩽ 로 합쳐 그려요. 처음 배우는 사람이 무슨 글자를 칠지 모르게 되니 꺼요(2026-12-29) */
+code,pre,kbd,samp{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
 .prose :not(pre)>code{font-family:"JetBrains Mono",Consolas,"Pretendard Variable",monospace;font-size:.86em;padding:.12em .4em;border-radius:4px;background:var(--code-inline-bg);overflow-wrap:anywhere}
 /* 표: 상자 안에서만 옆으로 밀림 */
 .tbl{overflow-x:auto;margin:8px 0 22px}
@@ -418,6 +425,7 @@ html[data-theme="dark"] .art svg,html[data-theme="dark"] .prose .learned::after{
   .prose details .has-bar pre.highlight,.prose .recap .has-bar pre.highlight,.prose li .has-bar pre.highlight{border-radius:0 0 10px 10px;padding-top:8px}
   .prose .recap{padding:2px 16px 4px}
   .stepper{padding:18px}
+  .stepper .head a{min-height:44px;display:flex;align-items:center}
   .stepper .row{flex-direction:column;gap:6px}
   .stepper .st{display:flex;align-items:center;min-height:44px;padding:0 0 0 44px}
   .stepper .st a{display:flex;align-items:center;min-height:44px;width:100%}

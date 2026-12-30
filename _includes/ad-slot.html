@@ -1,4 +1,10 @@
-{%- comment -%} 광고 자리. 애드센스 승인 전에는 회색 상자만 보여요(실제 광고 코드 없음). where: post(글 아래) · side(오른쪽 목차 아래) · wide(첫 화면) {%- endcomment -%}
-{%- if site.ads.placeholder -%}
-<div class="ad-slot ad-{{ include.where | default: 'post' }}" aria-hidden="true">광고 자리 · 애드센스 승인 뒤 표시</div>
+{%- comment -%} 광고 자리. where: post(글 아래) · side(오른쪽 목차 아래) · wide(첫 화면). 게시자 ID와 그 자리의 광고 단위 번호가 둘 다 있을 때만 광고가 나가요(_config.yml의 ads) {%- endcomment -%}
+{%- assign where = include.where | default: 'post' -%}
+{%- assign slot = site.ads.slots[where] -%}
+{%- if site.ads.placeholder contains where -%}
+<div class="ad-slot ad-{{ where }}" aria-hidden="true">광고 자리</div>
+{%- elsif site.ads.client != '' and slot and slot != '' -%}
+<div class="ad-live ad-{{ where }}"><span>광고</span>
+<ins class="adsbygoogle" data-ad-client="{{ site.ads.client }}" data-ad-slot="{{ slot }}"{% if where == 'post' %} data-ad-format="auto" data-full-width-responsive="true"{% endif %}></ins>
+<script>{% if where == 'side' %}if(matchMedia('(min-width:1200px)').matches){% endif %}(window.adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
 {%- endif -%}

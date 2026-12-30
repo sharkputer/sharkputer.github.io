@@ -10,6 +10,10 @@
 {%- if site.webmaster_verifications.naver %}
 <meta name="naver-site-verification" content="{{ site.webmaster_verifications.naver }}">
 {%- endif %}
+{%- if site.ads.client != '' %}
+<meta name="google-adsense-account" content="{{ site.ads.client }}">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.ads.client }}" crossorigin="anonymous"></script>
+{%- endif %}
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>

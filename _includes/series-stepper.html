@@ -1,12 +1,18 @@
-{%- comment -%} 글 끝: 같은 시리즈의 진행 표시(지금 글 강조, 다른 편은 링크) {%- endcomment -%}
+{%- comment -%} 글 끝: 같은 시리즈의 진행 표시(지금 글 강조, 다른 편은 링크). 편이 많아지면 글자가 붙어서 앞뒤로 다섯 칸만 보여 주고, 나머지는 0편 목차로 보내요(2026-12-29) {%- endcomment -%}
 {%- if page.series -%}
   {%- assign sinfo = site.data.series | where: "id", page.series | first -%}
   {%- assign sposts = site.posts | where: "series", page.series | sort: "series_order" -%}
   {%- assign here = page.url -%}{%- if page.sample_of -%}{%- assign orig = site.posts | where: "slug", page.sample_of | first -%}{%- if orig -%}{%- assign here = orig.url -%}{%- endif -%}{%- endif -%}
 <nav class="stepper" aria-label="시리즈 진행">
-  <h4>{{ sinfo.title | default: page.series }} · 진행</h4>
+  {%- assign at = 0 -%}
+  {%- for p in sposts -%}{%- if p.url == here -%}{%- assign at = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+  {%- assign last = sposts.size | minus: 5 | at_least: 0 -%}
+  {%- assign from = at | minus: 2 | at_most: last | at_least: 0 -%}
+  {%- assign zero = sposts | first %}
+  <div class="head"><h4>{{ sinfo.title | default: page.series }} · 진행</h4>
+  {%- if sposts.size > 5 and zero.series_order == 0 %}<a href="{{ zero.url | relative_url }}#목차">전체 목차</a>{% endif %}</div>
   <ol class="row">
-  {%- for p in sposts -%}
+  {%- for p in sposts offset: from limit: 5 -%}
     {%- assign label = p.title | split: "— " | last -%}
     {%- if p.url == here %}
     <li class="st on" aria-current="page"><i>{{ p.series_order }}</i>{{ p.series_order }}편 — {{ label }}</li>
