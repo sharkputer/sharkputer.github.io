@@ -34,7 +34,7 @@ github:
 
 # 검색엔진 소유 확인 값(첫 배포 뒤 각 서비스에서 받아 넣어요). naver는 _includes/head.html이 따로 넣어요.
 webmaster_verifications:
-  google:
+  google: "_lOdQrdHwU_U0EyHXuTUicY8C_Sn54pQbHiEaLeIZGI"
   bing:
   naver:
 
