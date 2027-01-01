@@ -52,7 +52,7 @@ ads: # 게시자 ID를 넣기 전에는 광고 코드·ads.txt·개인정보처�
 
 # 조회수(GoatCounter). 코드를 넣기 전에는 아무것도 나가지 않아요. 127.0.0.1에서 본 것은 세지 않아요.
 counter:
-  goatcounter: "" # 가입할 때 정한 이름. 주소가 이름.goatcounter.com이면 그 '이름'
+  goatcounter: "codereal" # 가입할 때 정한 이름. 주소가 이름.goatcounter.com이면 그 '이름'
   show: true # 글 머리에 "조회 12"처럼 보여 주기. GoatCounter 설정에서 'Allow adding visitor counts on your website'도 켜야 나와요
 
 # 댓글(giscus). 저장소의 Discussions에 쌓이고, 쓰는 사람은 GitHub 계정으로 로그인해요. category_id가 비어 있으면 꺼져 있어요.

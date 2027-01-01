@@ -17,7 +17,7 @@ permalink: /privacy/
 {% if site.counter.goatcounter != '' %}
 ## 조회수
 
-글을 몇 번 읽었는지 [GoatCounter](https://www.goatcounter.com)로 세요. 어느 글을 봤는지, 어디서 들어왔는지, 어느 지역인지, 브라우저·운영체제·언어·화면 너비가 무엇인지를 숫자로만 모아요. 누가 봤는지는 알 수 없어요.
+글을 몇 번 읽었는지 [GoatCounter](https://www.goatcounter.com)로 세요. 어느 글을 봤는지, 어디서 들어왔는지, 어느 지역인지, 브라우저·운영체제·화면 너비가 무엇인지를 숫자로만 모아요. 누가 봤는지는 알 수 없어요.
 
 - 쿠키를 쓰지 않고, IP 주소를 저장하지 않아요. 같은 사람이 다시 본 것을 한 번으로 세려고 IP 주소와 브라우저 정보를 최대 8시간 동안 메모리에만 두었다가 지워요.
 - 자세한 내용은 [GoatCounter 개인정보 안내](https://www.goatcounter.com/help/privacy)(영어)에 있어요.
