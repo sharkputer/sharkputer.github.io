@@ -45,7 +45,7 @@ ai_note: 이 글은 AI와 함께 썼어요.
 # 광고 자리: true면 자리에 회색 상자가 보여요(자리 잡기용). 실제 광고 코드는 없어요.
 ads: # 게시자 ID를 넣기 전에는 광고 코드·ads.txt·개인정보처리방침이 하나도 나가지 않아요(_plugins/ads-switch.rb)
   placeholder: false # 자리만 회색으로 보려면 [post, side]
-  client: "" # 애드센스 게시자 ID: ca-pub-숫자 16자리
+  client: "ca-pub-6235356124060020" # 애드센스 게시자 ID: ca-pub-숫자 16자리
   slots: # 승인 뒤에 만든 광고 단위 번호. 넣은 자리에만 광고가 나와요
     post: "" # 글 끝
     side: "" # 넓은 화면의 오른쪽 목차 아래
