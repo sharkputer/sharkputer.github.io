@@ -20,7 +20,7 @@ layout: default
       {%- if page.series and page.title contains "— " %}{% assign h1 = page.title | split: "— " | last %}{% else %}{% assign h1 = page.title %}{% endif %}
       <h1>{{ h1 }}</h1>
       {%- if page.description %}<p class="ph-sub">{{ page.description }}</p>{% endif %}
-      <div class="ph-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time> · {% include read-time.html content=content %} · {{ page.author | default: site.author }}</div>
+      <div class="ph-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time> · {% include read-time.html content=content %} · {{ page.author | default: site.author }}{% if site.counter.goatcounter != '' and site.counter.show %}<span class="views" data-code="{{ site.counter.goatcounter }}" data-path="{{ page.url }}" hidden> · 조회 <b></b></span>{% endif %}</div>
     </header>
     {%- comment -%} 4안(format: story)은 이야기가 먼저 보이게 예상 독자·키워드·버전 이력을 글 아래로 내려요 {%- endcomment -%}
     {%- unless page.format == 'story' %}
@@ -46,6 +46,7 @@ layout: default
     {%- endif %}
     {% include made-with.html %}
     <p class="license">{% capture lic %}<a href="{{ cr.link }}">{{ cr.name }}</a>{% endcapture %}{{ cr.template | replace: ':LICENSE_NAME', lic }}</p>
+    {% include comments.html %}
     {% include ad-slot.html where="post" %}
   </article>
   <aside class="toc2" aria-labelledby="toc2-h">

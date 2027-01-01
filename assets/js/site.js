@@ -3,7 +3,8 @@
    - 840px 아래 '메뉴' 버튼
    - 글 목차: 본문 제목(h2·h3)으로 만들고 지금 읽는 곳을 표시. 1200px 아래는 떠 있는 '목차' 버튼과 아래에서 올라오는 목차
    - 코드 블록 위 띠: 언어 이름과 '복사' 버튼(명령 상자는 앞머리·결과 줄을 빼고 친 명령만)
-   - 글 구조 안내: 접거나 펼친 상태를 쿠키 cr_guide에 저장(처음 상태는 _includes/post-guide.html이 그리기 전에 맞춰요) */
+   - 글 구조 안내: 접거나 펼친 상태를 쿠키 cr_guide에 저장(처음 상태는 _includes/post-guide.html이 그리기 전에 맞춰요)
+   - 조회수(GoatCounter)와 댓글(giscus): _config.yml에 값이 있을 때만 자리가 생기고, 그때만 불러와요 */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -208,6 +209,38 @@
     sync();
   }
 
-  function start() { setupMode(); setupMenu(); setupToc(); setupCode(); setupGuide(); setupMore(); }
+  /* ---- 조회수: GoatCounter가 세어 둔 숫자를 글 머리에 보여 줌. 아직 기록이 없거나 막혀 있으면 아무것도 안 보여요 ---- */
+  function setupViews() {
+    var el = document.querySelector('.views');
+    if (!el || !window.fetch) return;
+    fetch('https://' + el.dataset.code + '.goatcounter.com/counter/' + encodeURIComponent(el.dataset.path) + '.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !/^[\d\s.,\u2009\u202f\u00a0]+$/.test(String(d.count))) return;
+        el.querySelector('b').textContent = String(d.count).replace(/[^\d]/g, '').replace(/\B(?=(\d{3})+$)/g, ',');
+        el.hidden = false;
+      })
+      .catch(function () { /* 못 가져와도 글은 그대로 */ });
+  }
+
+  /* ---- 댓글: giscus. 밝음·어두움을 바꾸면 댓글 창도 같이 바뀌어요 ---- */
+  function setupComments() {
+    var box = document.querySelector('.comments');
+    if (!box) return;
+    function theme() { return root.dataset.theme === 'dark' ? 'transparent_dark' : 'light'; }
+    var s = document.createElement('script'), set = {
+      repo: box.dataset.repo, 'repo-id': box.dataset.repoId, category: box.dataset.category, 'category-id': box.dataset.categoryId,
+      mapping: 'pathname', strict: '1', 'reactions-enabled': '1', 'emit-metadata': '0', 'input-position': 'top', theme: theme(), lang: 'ko', loading: 'lazy'
+    };
+    Object.keys(set).forEach(function (k) { s.setAttribute('data-' + k, set[k]); });
+    s.src = 'https://giscus.app/client.js'; s.async = true; s.crossOrigin = 'anonymous';
+    box.appendChild(s);
+    new MutationObserver(function () {
+      var f = box.querySelector('iframe.giscus-frame');
+      if (f) f.contentWindow.postMessage({ giscus: { setConfig: { theme: theme() } } }, 'https://giscus.app');
+    }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
+  function start() { setupMode(); setupMenu(); setupToc(); setupCode(); setupGuide(); setupMore(); setupViews(); setupComments(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

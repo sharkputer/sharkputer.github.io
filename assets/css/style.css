@@ -95,6 +95,13 @@ p{text-wrap:pretty}
 .ad-post{margin-top:26px}
 .ad-side{margin-top:28px;min-height:250px}
 
+/* ---------- 댓글(giscus) ---------- */
+.comments{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.comments h2{margin:0 0 6px;font-size:22px;font-weight:900;letter-spacing:-.02em}
+.comments p{margin:0 0 18px;font-size:15px;line-height:1.7;color:var(--muted)}
+.comments .giscus-frame{color-scheme:light dark}
+.views b{font-weight:700}
+
 /* ---------- 글 화면 ---------- */
 .post2{display:grid;grid-template-columns:minmax(0,760px) 240px;gap:72px;justify-content:space-between;max-width:1240px;margin:0 auto;padding:0 var(--pad) 90px}
 .ph{padding:52px 0 28px;margin-bottom:30px;border-bottom:1px solid var(--line)}

@@ -1,0 +1,10 @@
+{%- comment -%} 댓글(giscus). 글마다 저장소 Discussions의 글타래 하나와 이어져요. 실제로 불러오는 일은 assets/js/site.js가 해요(밝음·어두움을 맞추려고) {%- endcomment -%}
+{%- assign g = site.comments -%}
+{%- if g.category_id != '' and page.comments != false and page.noindex != true -%}
+<section class="comments" aria-labelledby="comments-h" data-repo="{{ g.repo }}" data-repo-id="{{ g.repo_id }}" data-category="{{ g.category }}" data-category-id="{{ g.category_id }}">
+  <h2 id="comments-h">댓글</h2>
+  <p>막힌 곳이나 틀린 곳을 알려 주세요. GitHub 계정으로 로그인하면 쓸 수 있어요.</p>
+  <div class="giscus"></div>
+  <noscript><p>댓글은 자바스크립트를 켜야 보여요. <a href="https://github.com/{{ g.repo }}/discussions">GitHub에서 보기</a></p></noscript>
+</section>
+{%- endif -%}

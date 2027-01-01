@@ -3,7 +3,10 @@
   <span>© {{ 'now' | date: '%Y' }} <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a></span>
   <span><a href="{{ cr.license.link }}" title="{{ cr.verbose }}">{{ cr.brief }}</a></span>
   <span><a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>
-  {%- if site.ads.client != '' %}
+  {%- if site.ads.client != '' or site.counter.goatcounter != '' or site.comments.category_id != '' %}
   <span><a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a></span>
   {%- endif %}
 </footer>
+{%- if site.counter.goatcounter != '' and page.noindex != true %}
+<script data-goatcounter="https://{{ site.counter.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+{%- endif %}
